@@ -377,6 +377,13 @@ body{background:#071015}
 .thumbs button{border-radius:2px}
 .foot{border-top-color:rgba(0,240,255,.22)}
 .rig-tab{letter-spacing:.06em}
+
+/* ===== GALERÍA SIN HUECOS ===== */
+#s-tarjeta .post{display:flex!important;justify-content:center;align-items:center;gap:clamp(24px,3vw,56px)!important;height:100%}
+#s-tarjeta .pimg{display:block!important;container-type:normal!important;height:100%;aspect-ratio:4/3;max-width:calc(100% - 400px);min-width:0;flex:0 1 auto}
+#s-tarjeta .pimg img{width:100%!important;height:100%!important;object-fit:contain;background:#000}
+#s-tarjeta .pact{flex:0 0 clamp(300px,24vw,360px)}
+@media (max-width:900px),(max-height:600px){#s-tarjeta .post{flex-direction:column;height:auto}#s-tarjeta .pimg{width:100%;height:auto;max-width:none}#s-tarjeta .pimg img{height:auto!important}#s-tarjeta .pact{flex:none;width:100%}}
 /* ===== CRÉDITOS ===== */
 #credit{position:fixed;left:0;right:0;bottom:2px;z-index:3;text-align:center;font:11px/1.2 var(--mono);letter-spacing:.06em;color:#7f93a1;pointer-events:none}
 #credit b,.bcred b{font-weight:400;color:#7fe8f2}
