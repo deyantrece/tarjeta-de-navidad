@@ -1,4 +1,4 @@
-/* Feliz Navidad, Ricardo — estilos */
+/* Feliz Navidad, Gloria — estilos */
 
 :root{--bg:#0b0f12;--ink:#f2f6f8;--mut:#8c9fae;--ye:#fcee09;--rd:#ff003c;--mag:#ff2a6d;--cy:#00f0ff;--gr:#39ff88;--pu:#b26bff;--line:#22303b;--panel:#11171d;
  --hz:repeating-linear-gradient(-45deg,#fcee09 0 7px,#000 7px 14px);--cane:repeating-linear-gradient(-45deg,#ff1f4b 0 8px,#fff 8px 16px);
@@ -362,9 +362,8 @@ body{background:#071015}
 @media (max-width:900px),(max-height:600px){.tstage{order:0;height:230px}.tstage::before{display:none}.hero .hcol{flex:none!important}}
 
 /* ===== PULIDO VISUAL GENERAL ===== */
-.reveal:not(.txt){isolation:isolate;overflow:hidden!important;background:#05090c!important}
-.reveal:not(.txt)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,9,12,0) 45%,rgba(5,9,12,.92) 92%),var(--img) center/contain no-repeat}
-.reveal:not(.txt)::before{content:"";position:absolute;inset:0;transform:scale(1.2);z-index:-1;background:var(--img) center/cover;filter:blur(14px) brightness(.45) saturate(1.2)}
+.reveal:not(.txt){overflow:hidden!important;justify-content:flex-end;background:linear-gradient(180deg,rgba(5,9,12,.12) 0%,rgba(5,9,12,.28) 48%,rgba(5,9,12,.88) 100%),var(--img) center/cover no-repeat!important}
+.reveal:not(.txt)::before,.reveal:not(.txt)::after{content:none}
 .reveal h4{font-size:clamp(13px,1.2vw,17px)}
 .gift{transition:transform .2s,box-shadow .2s}
 .gift:hover{transform:translateY(-2px);box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -397,10 +396,12 @@ body{background:#071015}
 .reveal.txt{justify-content:safe center!important;background:radial-gradient(circle at 50% 30%,rgba(17,23,29,.98),rgba(8,11,14,.99))!important}
 .lbn{font:13px var(--mono);color:var(--cy);padding:8px 10px;border:1px dashed rgba(0,240,255,.5)}
 .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.reveal{justify-content:flex-end!important;background:linear-gradient(180deg,rgba(5,9,12,0) 25%,rgba(5,9,12,.94) 88%),var(--img) center/cover!important}
+.reveal{justify-content:flex-end!important}
 .reveal h4{text-shadow:0 2px 6px #000}
 .reveal .see{min-height:34px;padding:0 14px;font-size:12px;flex:none}
 #lb{width:min(94vw,calc(86vh*4/3 + 290px));max-height:92vh;padding:0;border:2px solid rgba(0,240,255,.8);background:#060c10;color:var(--ink);box-shadow:0 0 40px rgba(0,240,255,.3)}
+#lb .x{position:absolute;top:10px;right:10px;z-index:3;width:42px;height:42px;border:2px solid var(--cy);background:rgba(4,10,14,.9);color:#e9fbff;font:700 30px/1 var(--fx);cursor:pointer;box-shadow:0 0 14px rgba(0,240,255,.45)}
+#lb .x:hover{background:var(--cy);color:#041014}
 #lb::backdrop{background:rgba(2,5,7,.82);backdrop-filter:blur(3px)}
 #lb[open]{animation:lbin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes lbin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
@@ -472,3 +473,93 @@ html{scrollbar-color:#00b8c8 #0a1216}
 @keyframes fly{0%{left:-320px;transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-60px) rotate(4deg)}100%{left:110vw;transform:translateY(20px) rotate(-6deg)}}
 #toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,180%);padding:12px 22px;border:2px solid var(--ye);background:rgba(8,11,14,.96);color:var(--ye);font:700 16px var(--fx);box-shadow:0 0 22px rgba(252,238,9,.5);transition:transform .4s cubic-bezier(.3,1.5,.5,1);max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
+
+/* ===== PULIDO VISUAL: HUD, REGALOS, JUEGO, TARJETAS ===== */
+.app{padding:clamp(12px,1.6vh,18px) clamp(28px,3.6vw,56px) clamp(22px,2.4vh,32px)}
+.hud{align-items:center;gap:10px 16px}
+.hud-r{min-width:0}
+#steps{min-width:0;gap:8px}
+.st{min-width:0;gap:6px;padding:0 10px;font-size:clamp(11px,.95vw,14px);background:linear-gradient(180deg,rgba(252,238,9,.08),rgba(5,12,15,.8));box-shadow:inset 0 0 0 1px rgba(252,238,9,.15),0 0 10px rgba(252,238,9,.12)}
+.st b{font:700 11px var(--mono);letter-spacing:.08em;opacity:.7}
+.st>span{overflow:hidden;text-overflow:ellipsis}
+.st.lock{opacity:1;border-style:solid;border-color:rgba(127,232,242,.28);color:#6d838f;background:rgba(5,12,15,.55);box-shadow:none}
+.st.done{border-color:rgba(57,255,136,.7);color:#d9ffe8;box-shadow:0 0 12px rgba(57,255,136,.18)}
+.st small{margin-left:2px}
+.sys{font-size:clamp(9px,.78vw,12px)}
+.pwr{background:radial-gradient(circle at 50% 42%,#0c242c 0%,#05080c 58%)}
+.cta,.nb.go{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.count div{background:linear-gradient(180deg,rgba(252,238,9,.16),rgba(4,10,14,.92));box-shadow:0 0 16px rgba(252,238,9,.28),inset 0 0 18px rgba(252,238,9,.06)}
+.stream p{line-height:1.45;box-shadow:0 0 18px rgba(0,240,255,.18),inset 0 0 24px rgba(0,240,255,.05)}
+.preem{letter-spacing:.04em;text-shadow:0 0 12px rgba(252,238,9,.45)}
+.gift{padding:36px 14px 14px;background:
+  radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 16%,transparent),transparent 58%),
+  linear-gradient(180deg,rgba(8,14,18,.2),rgba(3,8,10,.88))}
+.gift .hint{letter-spacing:.08em;box-shadow:0 0 12px color-mix(in srgb,var(--c) 50%,transparent)}
+.box{width:min(168px,62%,24vh)}
+.gift h3{letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.25)}
+.gift .sb{letter-spacing:.04em}
+.foot{padding:12px 4px 2px;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.gp{padding:8px 12px;border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.05)}
+.nb:disabled{opacity:.45;filter:none;border-color:#3a4650;color:#6d7c88;background:#0c1216;box-shadow:none}
+.gov{background:radial-gradient(circle at 50% 40%,rgba(8,22,28,.78),rgba(4,8,10,.94));backdrop-filter:blur(2px)}
+.gov h3{letter-spacing:.03em}
+.gov p{padding:12px 16px;border:1px solid rgba(0,240,255,.35);background:rgba(4,12,16,.72);box-shadow:0 0 16px rgba(0,240,255,.12)}
+.gbox{border-color:rgba(0,240,255,.85);box-shadow:0 0 28px rgba(0,240,255,.28),inset 0 0 40px rgba(0,0,0,.35)}
+#s-tarjeta .pimg img{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 0 32px rgba(0,240,255,.28),0 22px 50px rgba(0,0,0,.55)}
+.thumbs{gap:10px}
+.thumbs button{border-width:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.thumbs button[aria-pressed=true]{transform:translateY(-2px)}
+.pk{font-size:15px;text-shadow:0 0 10px rgba(252,238,9,.35)}
+#toast{border-width:2px;letter-spacing:.03em;background:rgba(6,10,12,.94)}
+#lb{box-shadow:0 0 48px rgba(0,240,255,.28),0 24px 60px rgba(0,0,0,.55)}
+.hbar{backdrop-filter:blur(4px)}
+
+/* ===== MATERIAL: metal cepillado, papel, cristal y grano ===== */
+body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("/tex/grain.png")}
+#boot::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),url("/tex/grain.png");opacity:.85}
+.rig{background:
+ linear-gradient(180deg,rgba(255,255,255,.28),transparent 14%,transparent 72%,rgba(0,0,0,.5)),
+ url("/tex/brush.png"),
+ linear-gradient(155deg,#8b959d 0%,#2a3238 36%,#5a646c 58%,#12171b 100%);
+ background-size:auto,240px 120px,auto;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(0,0,0,.55)}
+.rig-tab{background:
+ linear-gradient(180deg,rgba(255,255,255,.35),transparent 42%),
+ url("/tex/brush.png"),
+ linear-gradient(#9aa3ab,#3c444b);
+ background-size:auto,180px 90px,auto;
+ text-shadow:0 1px 0 rgba(0,0,0,.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+#frame .fs{background:
+ radial-gradient(circle at 50% 14px,#c5ced4 2px,#6a737a 3.2px,transparent 4.2px),
+ radial-gradient(circle at 50% calc(100% - 14px),#c5ced4 2px,#6a737a 3.2px,transparent 4.2px),
+ linear-gradient(180deg,rgba(255,255,255,.2),transparent 18%,transparent 80%,rgba(0,0,0,.35)),
+ url("/tex/brush.png"),
+ linear-gradient(90deg,#141a1e,#7c868e 46%,#2c343a 62%,#0d1216);
+ background-size:auto,auto,auto,90px 90px,auto;
+ box-shadow:inset 1px 0 0 rgba(255,255,255,.2),inset -1px 0 0 rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.7)}
+.rig-in{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 80px rgba(0,0,0,.72),inset 0 0 40px rgba(0,0,0,.8)}
+.st{background:
+ linear-gradient(180deg,rgba(255,255,255,.16),transparent 42%),
+ linear-gradient(180deg,rgba(252,238,9,.1),rgba(5,12,15,.9));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 10px rgba(0,0,0,.4),0 0 10px rgba(252,238,9,.12)}
+.st.lock{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(5,12,15,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.count div{background:
+ linear-gradient(180deg,rgba(255,255,255,.2),transparent 36%),
+ linear-gradient(180deg,rgba(252,238,9,.14),rgba(4,10,14,.94));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 14px rgba(0,0,0,.4),0 0 14px rgba(252,238,9,.22)}
+.box .b{background-color:var(--c);background-image:
+ linear-gradient(125deg,rgba(255,255,255,.55) 0%,transparent 34%,rgba(0,0,0,.22) 72%,rgba(255,255,255,.12)),
+ repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 7px,transparent 7px 16px),
+ url("/tex/paper.png");
+ background-size:auto,auto,88px 88px;
+ background-blend-mode:soft-light,normal,multiply;
+ box-shadow:0 12px 16px rgba(0,0,0,.45),0 0 20px var(--c),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -18px 18px rgba(0,0,0,.38)}
+.box .l{background-color:var(--c);background-image:linear-gradient(180deg,rgba(255,255,255,.5),transparent 60%),url("/tex/paper.png");background-size:auto,88px 88px;background-blend-mode:soft-light,multiply}
+.box .rv,.box .rh{background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.62) 46%,rgba(0,0,0,.22));background-color:var(--k)}
+.pimg{position:relative}
+.pimg img{width:min(100cqw,100cqh*16/9);aspect-ratio:16/9;object-fit:contain;border:1px solid rgba(190,220,230,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 16px 36px rgba(0,0,0,.6),0 0 24px rgba(0,240,255,.16)}
+.pimg::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,100cqh*16/9);aspect-ratio:16/9;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 16%,transparent 34%),linear-gradient(180deg,rgba(255,255,255,.1),transparent 24%,transparent 68%,rgba(0,0,0,.28));mix-blend-mode:soft-light}
+.thumbs button{aspect-ratio:16/9}
+.gbox{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 28px rgba(0,240,255,.28),inset 0 0 40px rgba(0,0,0,.35),0 16px 30px rgba(0,0,0,.45);background:#05080c}
+.gbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.28}

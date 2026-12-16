@@ -1,4 +1,4 @@
-# Feliz Navidad, Ricardo
+# Feliz Navidad, Gloria
 
 Sitio navideño estilo cyberpunk, por pasos: pantalla de carga, regalos sorpresa, juego contrarreloj de San Nicolás y creador de tarjetas (plantillas o diseño propio).
 
