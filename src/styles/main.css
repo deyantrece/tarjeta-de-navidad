@@ -514,9 +514,7 @@ html{scrollbar-color:#00b8c8 #0a1216}
 #lb{box-shadow:0 0 48px rgba(0,240,255,.28),0 24px 60px rgba(0,0,0,.55)}
 .hbar{backdrop-filter:blur(4px)}
 
-/* ===== MATERIAL: metal cepillado, papel, cristal y grano ===== */
-body::after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background:url("/tex/grain.png")}
-#boot::before{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),url("/tex/grain.png");opacity:.85}
+/* ===== MATERIAL: metal cepillado, papel y cristal ===== */
 .rig{background:
  linear-gradient(180deg,rgba(255,255,255,.28),transparent 14%,transparent 72%,rgba(0,0,0,.5)),
  url("/tex/brush.png"),
