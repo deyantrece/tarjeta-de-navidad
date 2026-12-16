@@ -114,7 +114,7 @@ function openGift(el){if(el.classList.contains("open"))return;const g=GIFTS[+el.
  if(g.m==="hold"){storm=520}
  if(g.m==="glitch"){store.set("rg-gold",true);updGold()}
  gate();const ci=GCARD[+el.dataset.i];if(ci>=0)setTimeout(()=>openCard(ci,"REGALO DESBLOQUEADO · TARJETA "+(ci+1)+" DE 6",g.t,g.p),1100);
- if(opened===6){setTimeout(()=>toast("¡Abriste los seis, Gloria! Ya puedes ir al juego →",4200),900)}}
+ if(opened===6){setTimeout(()=>toast("¡Abriste los seis, Gloria! Ya puedes ir a tus tarjetas →",4200),900)}}
 document.querySelectorAll(".gift").forEach(el=>{const g=GIFTS[+el.dataset.i],b=el.querySelector(".box");let n=0;
  const bump=()=>{el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
  if(g.m==="tap")b.onclick=()=>openGift(el);
@@ -283,7 +283,7 @@ function countdown(fresh){const cd=$("gcd"),n=$("gcdn"),lt=$("glt"),L=lt.childre
 
 function gEnd(win){cancelAnimationFrame(gRaf);gRaf=0;const best=store.get("rg-best",null),left=Math.max(0,G.time);
  let rec=false;if(win&&(!best||!best.win||left>best.left)){store.set("rg-best",{win:1,left:+left.toFixed(1)});rec=true}else if(!win&&(!best||(!best.win&&G.got>best.got))){store.set("rg-best",{win:0,got:G.got});rec=true}
- if(win){WON=true;gate();setTimeout(()=>toast("¡Paso 4 desbloqueado! Tus tarjetas te esperan →",4200),1500);$("gt").textContent="¡NAVIDAD SALVADA, GLORIA!";$("gx").textContent=`Recogiste tus ${GOAL} regalos con ${left.toFixed(1)} segundos de sobra. San Nicolás dice que le debe una.${rec?" ¡Nuevo récord!":""}`;confetti(innerWidth/2,innerHeight/2,180);chime()}
+ if(win){WON=true;gate();setTimeout(()=>toast("¡Paso 3 desbloqueado! Tus regalos te esperan →",4200),1500);$("gt").textContent="¡NAVIDAD SALVADA, GLORIA!";$("gx").textContent=`Recogiste tus ${GOAL} regalos con ${left.toFixed(1)} segundos de sobra. San Nicolás dice que le debe una.${rec?" ¡Nuevo récord!":""}`;confetti(innerWidth/2,innerHeight/2,180);chime()}
  else{$("gt").textContent="¡SE ACABÓ EL TIEMPO!";$("gx").textContent=`Llegaste a ${G.got} de ${GOAL} regalos, Gloria. San Nicolás cree en ti: inténtalo otra vez.${rec?" ¡Nuevo récord!":""}`}
  $("gstart").textContent="Otra vuelta ▸";updGold();$("gov").hidden=false}
 function updGold(){const b=store.get("rg-best",null),g=store.get("rg-gold",false);$("gsk").textContent=[b?(b.win?`Tu récord: Navidad salvada con ${b.left} s de sobra`:`Tu récord: ${b.got} de ${GOAL} regalos`):"",g?"✦ Trineo dorado desbloqueado":""].filter(Boolean).join("  ·  ")}
@@ -337,12 +337,12 @@ $("dlall").onclick=async()=>{const b=$("dlall"),m=$("dlmsg");b.disabled=true;m.t
  catch(err){m.textContent=err&&err.code==="declined"?"Descarga cancelada.":"No se pudo descargar. Intenta otra vez."}finally{b.disabled=false}};
 
 /* ---------- NAVEGACIÓN POR PASOS ---------- */
-const ORDER=["inicio","regalos","juego","tarjeta"],LBL=["Inicio","Regalos","Juego","Tarjetas"];
-const ICO=["M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z","M4 9h16v11H4ZM3 6h18v3H3ZM12 6v14","M4 17h16M6 17l2-6h8l2 6M9 11V7h6v4","M3 6h18v12H3ZM3 6l9 7 9-7"];
+const ORDER=["inicio","juego","regalos","tarjeta"],LBL=["Inicio","Juego","Regalos","Tarjetas"];
+const ICO=["M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z","M4 17h16M6 17l2-6h8l2 6M9 11V7h6v4","M4 9h16v11H4ZM3 6h18v3H3ZM12 6v14","M3 6h18v12H3ZM3 6l9 7 9-7"];
 var STEP="inicio";const seen=new Set();
 let MAXI=0;
-const canNext=ix=>ix===1||(ix===2&&opened>=6)||(ix===3&&WON);
-function gate(){$("regNext").disabled=opened<6;$("jueNext").disabled=!WON;$("jstat").textContent=WON?"¡PASO 4 DESBLOQUEADO!":"GANA LA CARRERA PARA DESBLOQUEAR EL PASO 4"}
+const canNext=ix=>ix===1||(ix===2&&WON)||(ix===3&&opened>=6);
+function gate(){$("jueNext").disabled=!WON;$("regNext").disabled=opened<6;$("jstat").textContent=WON?"¡REGALOS DESBLOQUEADOS!":"GANA LA CARRERA PARA DESBLOQUEAR LOS REGALOS"}
 const LOCK="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5Z";
 function renderSteps(){const ci=ORDER.indexOf(STEP);$("steps").innerHTML=ORDER.map((k,i)=>{const done=i<ci||(i<=MAXI&&i!==ci),cur=i===ci,hid=i>MAXI;
  return `<span class="st${cur?" cur":""}${hid?" lock":""}${done&&!cur?" done":""}" ${cur?'aria-current="step"':""}><b>0${i+1}</b><span>${LBL[i]}</span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${hid?LOCK:ICO[i]}"/></svg>${done&&!cur?"<small>✓</small>":""}</span>`}).join("");

@@ -97,9 +97,9 @@
 </svg><p class="tlab">ÁRBOL_HOLO.EXE <b>// EN LÍNEA</b></p></div><svg class="holly l" viewBox="0 0 220 220" aria-hidden="true"><use href="#i-holly"/></svg><svg class="holly r" viewBox="0 0 220 220" aria-hidden="true"><use href="#i-holly"/></svg><svg class="hflake" viewBox="0 0 100 100" style="left:4%;top:38%" aria-hidden="true"><use href="#i-flake"/></svg><svg class="hflake" viewBox="0 0 100 100" style="right:5%;top:44%;animation-direction:reverse" aria-hidden="true"><use href="#i-flake"/></svg><svg class="hflake" viewBox="0 0 100 100" style="right:9%;bottom:22%;width:26px" aria-hidden="true"><use href="#i-flake"/></svg><span class="ctag l" aria-hidden="true">Protocolo navideño:<br>activo</span><span class="ctag r" aria-hidden="true">2026 // Distrito G.A</span>
     <div class="hcol">
     <h1 id="h1"><span class="big gl" data-t="FELIZ NAVIDAD">Feliz<br>Navidad</span><span class="from"><svg viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg><span class="c">Para</span> <span class="neon" id="nm" title="tócame">Gloria</span><svg class="rv" viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg></span></h1>
-    <div class="stream"><span>/// DATA_INPUT_STREAM ///</span><p>Gloria, este rincón de internet existe solo para ti. Tres pasos te esperan: regalos que no se dejan abrir fácil, un trineo que necesita tu ayuda y una tarjeta de Navidad hecha solo para ti.</p><span>/// DATA_INPUT_STREAM ///</span></div>
+    <div class="stream"><span>/// DATA_INPUT_STREAM ///</span><p>Gloria, este rincón de internet existe solo para ti. Tres pasos te esperan: un trineo que necesita tu ayuda, regalos que no se dejan abrir fácil y una tarjeta de Navidad hecha solo para ti.</p><span>/// DATA_INPUT_STREAM ///</span></div>
     <div class="cwrap2"><p class="ctit">FALTAN PARA NOCHEBUENA</p><div class="count" id="count" aria-live="off"></div></div>
-    <button class="cta" type="button" data-go="regalos"><svg class="bchev" viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg>Empezar mi Navidad<svg class="bchev rv" viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <button class="cta" type="button" data-go="juego"><svg class="bchev" viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg>Empezar mi Navidad<svg class="bchev rv" viewBox="0 0 78 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
     <p class="preem">¡Que tengas una Navidad preem, choom!</p>
     <p class="sign">Felices fiestas y un próspero 2027</p>
     </div>
@@ -111,23 +111,23 @@
 
 <!-- PASO 2 · REGALOS -->
 <section class="scr" id="s-regalos" aria-labelledby="h-reg">
- <div class="rig"><span class="rig-tab">2. Abre tus regalos <i></i></span>
+ <div class="rig"><span class="rig-tab">3. Abre tus regalos <i></i></span>
   <div class="rig-in">
    <div class="hd"><div><p class="kick">◢ SEIS REGALOS · CERO INSTRUCCIONES</p><h2 class="h2" id="h-reg">Gloria, ábrelos todos</h2></div><p class="sub">Cada regalo tiene su personalidad: algunos se abren con un toque, otros te van a hacer sudar un poquito.</p></div>
    <div class="fill"><div class="gifts" id="gifts"></div></div>
-   <div class="foot"><button class="nb" type="button" data-go="inicio">← Inicio</button><div class="gp"><span id="gcount">0 / 6 abiertos · ábrelos todos para seguir</span><div class="pb"><i id="gbar"></i></div></div><button class="nb go" type="button" data-go="juego" id="regNext" disabled title="Abre los 6 regalos para continuar">Siguiente: el juego →</button></div>
+   <div class="foot"><button class="nb" type="button" data-go="juego">← El juego</button><div class="gp"><span id="gcount">0 / 6 abiertos · ábrelos todos para seguir</span><div class="pb"><i id="gbar"></i></div></div><button class="nb go" type="button" data-go="tarjeta" id="regNext" disabled title="Abre los 6 regalos para continuar">Siguiente: tus tarjetas →</button></div>
   </div>
  </div>
 </section>
 
 <!-- PASO 3 · JUEGO -->
 <section class="scr" id="s-juego" aria-labelledby="h-jue">
- <div class="rig"><span class="rig-tab">3. San Nicolás va tarde <i></i></span>
+ <div class="rig"><span class="rig-tab">2. San Nicolás va tarde <i></i></span>
   <div class="rig-in">
    <div class="hd"><div><p class="kick">◢ CARRERA CONTRARRELOJ</p><h2 class="h2" id="h-jue">Recoge tus 50 regalos</h2></div><div class="keys" aria-label="Controles"><span><b>← →</b> girar</span><span><b>↑</b>/<b>espacio</b> turbo</span><span><b>↓</b> frenar</span><span>o mantén presionado a un lado</span></div></div>
    <div class="fill gwrap"><div class="gbox"><canvas id="game" width="960" height="540" tabindex="0" role="img" aria-label="Juego: trineo de San Nicolás recogiendo los regalos de Gloria"></canvas>
-    <div class="gcd" id="gcd" hidden aria-live="assertive"><div class="lights" id="glt"><i></i><i></i><i></i></div><b id="gcdn"></b><small>Turbo de salida: mantén <kbd>↑</kbd> justo cuando aparezca el <em>2</em></small></div><div class="gov" id="gov"><h3 id="gt">¿Me ayudas, Gloria?</h3><p id="gx">La Navidad ya casi llega y tus regalos quedaron regados por la ciudad neón. Recoge 50 antes de que el reloj llegue a cero (tienes 90 segundos). Los arcos neón dan <b>+8 s</b>; cada dron del Grinch quita <b>3 s</b>; los regalos dorados valen por tres. Antes de arrancar hay semáforo: si aceleras justo en el <b>2</b>, sales con turbo. <b>Gana la carrera para desbloquear tu última tarjeta.</b></p><p class="sk" id="gsk"></p><button class="nb go" id="gstart" type="button">Arrancar el trineo ▸</button></div></div></div>
-   <div class="foot"><button class="nb" type="button" data-go="regalos">← Tus regalos</button><span class="pg" id="jstat">GANA LA CARRERA PARA DESBLOQUEAR EL PASO 4</span><button class="nb go" type="button" data-go="tarjeta" id="jueNext" disabled title="Gana la carrera para continuar">Siguiente: tus tarjetas →</button></div>
+    <div class="gcd" id="gcd" hidden aria-live="assertive"><div class="lights" id="glt"><i></i><i></i><i></i></div><b id="gcdn"></b><small>Turbo de salida: mantén <kbd>↑</kbd> justo cuando aparezca el <em>2</em></small></div><div class="gov" id="gov"><h3 id="gt">¿Me ayudas, Gloria?</h3><p id="gx">La Navidad ya casi llega y tus regalos quedaron regados por la ciudad neón. Recoge 50 antes de que el reloj llegue a cero (tienes 90 segundos). Los arcos neón dan <b>+8 s</b>; cada dron del Grinch quita <b>3 s</b>; los regalos dorados valen por tres. Antes de arrancar hay semáforo: si aceleras justo en el <b>2</b>, sales con turbo. <b>Gana la carrera para desbloquear tus regalos.</b></p><p class="sk" id="gsk"></p><button class="nb go" id="gstart" type="button">Arrancar el trineo ▸</button></div></div></div>
+   <div class="foot"><button class="nb" type="button" data-go="inicio">← Inicio</button><span class="pg" id="jstat">GANA LA CARRERA PARA DESBLOQUEAR LOS REGALOS</span><button class="nb go" type="button" data-go="regalos" id="jueNext" disabled title="Gana la carrera para continuar">Siguiente: tus regalos →</button></div>
   </div>
  </div>
 </section>
@@ -147,7 +147,7 @@
      <p class="msg" id="dlmsg" role="status" aria-live="polite"></p>
     </div>
    </div></div>
-   <div class="foot"><button class="nb" type="button" data-go="juego">← El juego</button><span class="pg">PASO 4 / 4 · TUS 6 TARJETAS</span><button class="nb" type="button" data-go="inicio">Ver el recorrido otra vez</button></div>
+   <div class="foot"><button class="nb" type="button" data-go="regalos">← Tus regalos</button><span class="pg">PASO 4 / 4 · TUS 6 TARJETAS</span><button class="nb" type="button" data-go="inicio">Ver el recorrido otra vez</button></div>
   </div>
  </div>
 </section>
