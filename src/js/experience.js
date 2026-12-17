@@ -52,7 +52,7 @@ $("snd").onclick=()=>setMusic(!music);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&music)setMusic(false)});
 function chime(){[1046.5,1318.5,1568,2093].forEach((f,i)=>tone(f,i*.07,.5,"sine",.06))}
 /* ---------- PANTALLA DE CARGA ---------- */
-const LOG=["&gt; conectando con el Polo Norte…","&gt; descongelando servidores de Santa… <b>OK</b>","&gt; buscando en la lista de Santa…","&gt; GLORIA ALCIVAR: <b>MUY BUENO ✓</b>","&gt; calibrando renos y luces neón…","&gt; envolviendo 6 regalos con tu nombre…","&gt; acceso concedido. Bienvenido, Gloria."];
+const LOG=["&gt; conectando con el Polo Norte…","&gt; descongelando servidores de Santa… <b>OK</b>","&gt; buscando en la lista de Santa…","&gt; GLORIA ALCIVAR: <b>MUY BUENO ✓</b>","&gt; calibrando renos y luces neón…","&gt; envolviendo 6 regalos con tu nombre…","&gt; acceso concedido. Bienvenida, Gloria."];
 const LST=[[0,"CONECTANDO CON EL POLO NORTE…"],[22,"VERIFICANDO LA LISTA DE SANTA…"],[48,"COMPILANDO EL ÁRBOL HOLOGRÁFICO…"],[72,"ENVOLVIENDO TUS REGALOS…"],[100,"TODO LISTO, GLORIA"]];
 let lp=0,li=0;const ldTick=()=>{lp=Math.min(100,lp+(RM?20:1+Math.random()*3.2));$("ldb").style.width=lp+"%";$("ldp").textContent=Math.floor(lp)+"%";$("boot").style.setProperty("--p",(lp/100).toFixed(3));$("tcp").textContent=Math.floor(lp)+"%";$("lds").textContent=LST.filter(x=>lp>=x[0]).pop()[1];
  const want=Math.floor(lp/100*LOG.length);while(li<want&&li<LOG.length){$("log").insertAdjacentHTML("beforeend",`<div>${LOG[li++]}</div>`);$("log").scrollTop=1e4;if(SFXON){for(let k=0;k<4;k++)tone(1400+Math.random()*500,k*.045,.025,"square",.018)}}
@@ -64,7 +64,7 @@ function boot(sound){if(booted)return;booted=true;SFXON=sound;$("pwr").classList
  setTimeout(ldTick,RM?0:700)}
 $("pwrb").onclick=()=>boot(true);$("pwrm").onclick=()=>boot(false);
 setTimeout(()=>{try{$("pwrb").focus()}catch(e){}},50);
-function enter(){const b=$("boot");if(b.classList.contains("out"))return;if(SFXON){chime();for(let i=0;i<8;i++)tone(900-i*90,i*.03,.06,"sawtooth",.02)}b.classList.add("out");document.body.classList.remove("locked");setTimeout(()=>{b.hidden=true;confetti(innerWidth/2,innerHeight*.4,140);toast(SFXON?"Bienvenido, Gloria. Toca ♪ arriba a la derecha para poner un villancico":"Bienvenido, Gloria. Todo esto es tuyo ✦",4200)},RM?0:800)}
+function enter(){const b=$("boot");if(b.classList.contains("out"))return;if(SFXON){chime();for(let i=0;i<8;i++)tone(900-i*90,i*.03,.06,"sawtooth",.02)}b.classList.add("out");document.body.classList.remove("locked");setTimeout(()=>{b.hidden=true;confetti(innerWidth/2,innerHeight*.4,140);toast(SFXON?"Bienvenida, Gloria. Toca ♪ arriba a la derecha para poner un villancico":"Bienvenida, Gloria. Todo esto es tuyo ✦",4200)},RM?0:800)}
 $("enter").onclick=enter;
 addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("boot").hidden&&$("enter").classList.contains("on")){e.preventDefault();enter()}});
 
